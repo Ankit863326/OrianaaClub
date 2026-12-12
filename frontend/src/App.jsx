@@ -1,13 +1,13 @@
-import React, { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
+import React, { lazy, Suspense, useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import BackToTop from './components/BackToTop';
 import Footer from './components/Footer';
 import { AuthProvider } from './context/AuthContext.jsx';
 import useAuth from './context/useAuth.js';
-const logoImg = '/images/optimized/Oriana Club Luxury Emblem.webp';
 import LuxuryCursor from './components/LuxuryCursor';
 import OrianaaChatbot from './components/OrianaaChatbot.jsx';
+import SitePreloader from './components/SitePreloader.jsx';
 
 const HomePage = lazy(() => import('./components/HomePage'));
 const LoginPage = lazy(() => import('./pages/LoginPage/LoginPage'));
@@ -84,17 +84,6 @@ function ProtectedRoute({ children }) {
 }
 
 function App() {
-  const [isPreloading, setIsPreloading] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-
-  useEffect(() => {
-    if (!isPreloading) return undefined;
-    const timer = window.setTimeout(() => setIsPreloading(false), 1850);
-    return () => window.clearTimeout(timer);
-  }, [isPreloading]);
-
-
   return (
     <AuthProvider>
     <Router>
@@ -102,15 +91,7 @@ function App() {
       <div style={{ width: '100%', backgroundColor: '#0B1220', color: 'white', overflowX: 'clip' }}>
         <Navbar />
         <SiteScrollMotion />
-        {isPreloading && (
-          <div className="site-preloader" role="status" aria-label="Saptagiri Resorts and OrianaaClub are loading">
-            <div className="site-preloader__content">
-              <img className="site-preloader__emblem" src={logoImg} alt="OrianaaClub membership" />
-              <p className="site-preloader__tagline">A private world, distinctly yours</p>
-              <span className="site-preloader__rule" />
-            </div>
-          </div>
-        )}
+        <SitePreloader />
         <Suspense fallback={<main aria-live="polite" style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',color:'#e2ad32'}}>Loading…</main>}>
         <Routes>
           <Route path="/" element={<HomePage />} />

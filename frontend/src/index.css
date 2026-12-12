@@ -12,8 +12,8 @@
   }
 
   :root {
-    --site-navbar-height: 78px;
-    --site-hero-top-spacing: 112px;
+    --site-navbar-height: 88px;
+    --site-hero-top-spacing: 122px;
     --site-breadcrumb-gap: 92px;
     --midnight-blue: #0B1220;
     --luxury-gold: #D4A017;
@@ -108,7 +108,11 @@
   place-items: center;
   background: #fff;
   color: #9a783c;
-  animation: site-preloader-exit 500ms 1.3s ease forwards;
+}
+
+.site-preloader--exiting {
+  animation: site-preloader-exit 500ms ease forwards;
+  pointer-events: none;
 }
 
 .site-preloader__content {
@@ -119,29 +123,30 @@
 }
 
 .site-preloader__emblem {
-  width: 100%;
+  width: min(260px, 100%);
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 5311 / 5040;
   object-fit: contain;
-  animation: site-preloader-reveal 600ms 100ms ease both;
+  animation: site-preloader-reveal 700ms 120ms ease both;
 }
 
 .site-preloader__tagline {
-  margin-top: 8px;
+  margin-top: 18px;
   color: #565a55;
   font-size: 10px;
   line-height: 1.5;
+  text-align: center;
   text-transform: uppercase;
-  animation: site-preloader-reveal 400ms 450ms ease both;
+  animation: site-preloader-reveal 500ms 500ms ease both;
 }
 
 .site-preloader__rule {
   width: 76px;
   height: 1px;
-  margin-top: 24px;
+  margin-top: 20px;
   background: #cba85d;
   transform-origin: center;
-  animation: site-preloader-rule-in 550ms 550ms ease both;
+  animation: site-preloader-rule-in 650ms 650ms ease both;
 }
 
 @keyframes site-preloader-reveal {
@@ -267,7 +272,8 @@ main .blog-hero-content {
 
 @media (max-width: 1100px) {
   :root {
-    --site-hero-top-spacing: 104px;
+    --site-navbar-height: 74px;
+    --site-hero-top-spacing: 108px;
   }
 }
 

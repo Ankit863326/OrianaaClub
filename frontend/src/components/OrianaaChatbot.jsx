@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronUp, Mic, MicOff, Minus, Send, X } from 'lucide-react';
 import { sendChatbotMessage } from '../lib/chatbotApi.js';
 import { detectChatLanguage, getBrowserChatLanguage } from '../lib/chatbotLanguage.js';
-const brandMark = '/images/optimized/oriana-brand-mark.webp';
+import brandMark from '../assets/oriana-cursor.png';
 import './OrianaaChatbot.css';
 
 const COPY = Object.freeze({

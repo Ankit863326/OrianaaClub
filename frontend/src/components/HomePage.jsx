@@ -283,7 +283,7 @@ export default function HomePage() {
             <p className="home-eyebrow">
               A more considered way to get away · Saptagiri Resorts · The OrianaaClub vision
             </p>
-            <h1 id="home-hero-title">The Orianaa Club</h1>
+            <h1 id="home-hero-title">Orianaa Prestige Club</h1>
             <p className="home-hero__summary">
               A members-only community of nature resorts across India. Through
               OrianaaClub, discover restorative stays, pure vegetarian hospitality,

@@ -29,7 +29,7 @@ describe('public page inventory', () => {
   test('home page renders key links and the event carousel changes its featured story', async () => {
     fetch.mockResolvedValueOnce(jsonResponse({ data: [] }));
     const { container } = withRouter(<HomePage />);
-    expect(screen.getByRole('heading', { name: 'The Orianaa Club' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Orianaa Prestige Club' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Explore Destinations' })).toHaveAttribute('href', '/resorts');
     expect(screen.getByRole('button', { name: 'Next event' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Weddings' })).toBeInTheDocument();

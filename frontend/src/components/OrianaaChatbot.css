@@ -71,7 +71,7 @@
   width: 42px;
   height: 42px;
   object-fit: contain;
-  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(4, 12, 23, 0.45));
+  filter: drop-shadow(0 2px 4px rgba(4, 12, 23, 0.45));
 }
 
 .oriana-chatbot__exit-greeting {
@@ -158,17 +158,16 @@
 }
 
 .oriana-chatbot__mark img {
-  width: 29px;
-  height: 29px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
 }
 
 .oriana-chatbot__avatar img {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  filter: saturate(1.05) brightness(0.92);
 }
 
 .oriana-chatbot__heading {

@@ -3,7 +3,8 @@ import { ArrowRight, Menu, Search, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import useAuth from "../context/useAuth.js";
-const logoImg = '/images/optimized/Oriana Club Luxury Emblem Transparent.webp';
+import logoImgDarkText from "../assets/orianaa-club-logo.png";
+import logoImgLightText from "../assets/orianaa-club-logo-light.png";
 import "./Navbar.css";
 
 const searchItems = [
@@ -89,6 +90,13 @@ const Navbar = () => {
     };
   }, [location.pathname]);
 
+  useEffect(() => {
+    [logoImgDarkText, logoImgLightText].forEach((logoSrc) => {
+      const preloadLogo = new window.Image();
+      preloadLogo.src = logoSrc;
+    });
+  }, []);
+
   const handleJoinMembership = () => {
     navigate("/luxury-membership");
   };
@@ -126,8 +134,10 @@ const Navbar = () => {
     }
   };
 
+  const isScrolledHeader = isScrolled || location.pathname.startsWith("/luxury-membership");
+
   return (
-      <header ref={headerRef} className={`home-nav${location.pathname === "/" ? "" : " home-nav--interior"}${isScrolled || location.pathname.startsWith("/luxury-membership") ? " is-scrolled" : ""}`}>
+      <header ref={headerRef} className={`home-nav${location.pathname === "/" ? "" : " home-nav--interior"}${isScrolledHeader ? " is-scrolled" : ""}`}>
         <div className="home-nav__inner">
           <Button
             variant="ghost"
@@ -149,7 +159,10 @@ const Navbar = () => {
             <Link className={navLinkClass("membership")} to="/membership-benefits">Membership</Link>
           </nav>
           <Link className="home-nav__brand" to="/" aria-label="Saptagiri Resorts and OrianaaClub home">
-            <img src={logoImg} alt="OrianaaClub membership" />
+            <img
+              src={isScrolledHeader ? logoImgDarkText : logoImgLightText}
+              alt="Orianaa Prestige Club"
+            />
           </Link>
           <div className="home-nav__actions">
             <Button
