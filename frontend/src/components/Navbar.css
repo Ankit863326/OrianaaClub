@@ -113,16 +113,11 @@
 }
 
 .home-nav__brand img {
+  display: block;
   width: auto;
   height: 76px;
   max-width: 100%;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
   object-fit: contain;
-  transition: filter 320ms ease, transform 240ms ease;
-}
-
-.home-nav.is-scrolled .home-nav__brand img {
-  filter: brightness(0.84) contrast(1.16) saturate(1.22);
 }
 
 .home-nav:not(.is-scrolled) .home-nav__links a {
