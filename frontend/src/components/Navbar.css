@@ -114,9 +114,10 @@
 
 .home-nav__brand img {
   display: block;
-  width: auto;
-  height: 76px;
+  width: 80px;
+  height: auto;
   max-width: 100%;
+  aspect-ratio: 5311 / 5040;
   object-fit: contain;
 }
 
@@ -513,8 +514,8 @@
   }
 
   .home-nav__brand img {
-    width: auto;
-    height: 66px;
+    width: 70px;
+    height: auto;
   }
 
   .home-nav__search-panel {
@@ -578,8 +579,8 @@
   }
 
   .home-nav__brand img {
-    width: auto;
-    height: 64px;
+    width: 68px;
+    height: auto;
   }
 
   .home-nav__actions {
@@ -740,7 +741,8 @@
   }
 
   .home-nav__brand img {
-    height: 56px;
+    width: 59px;
+    height: auto;
   }
 
   .home-nav__sign-in {

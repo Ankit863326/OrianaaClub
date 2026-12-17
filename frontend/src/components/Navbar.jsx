@@ -3,8 +3,8 @@ import { ArrowRight, Menu, Search, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import useAuth from "../context/useAuth.js";
-import logoImgDarkText from "../assets/orianaa-club-logo.png";
-import logoImgLightText from "../assets/orianaa-club-logo-light.png";
+import logoImgDarkText from "../assets/orianaa-navbar-logo.png";
+import logoImgLightText from "../assets/orianaa-navbar-logo-light.png";
 import "./Navbar.css";
 
 const searchItems = [
